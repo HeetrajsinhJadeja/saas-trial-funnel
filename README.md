@@ -1,6 +1,6 @@
 # SaaS Trial-to-Paid Conversion & Cohort Funnel Analyzer
 
-End-to-end local SQLite + Python analytics and leak-free machine learning pipeline for a 14-day SaaS free trial.
+End-to-end local SQLite + Python + Jupyter Notebook analytics and leak-free machine learning pipeline for a 14-day SaaS free trial.
 
 ## Pipeline & Artifacts
 - `data/seed_Data.py` → seeds `data/saas_funnel.db` (4,000 users, 15,125 events, 29.28% paid conversion)
@@ -9,6 +9,9 @@ End-to-end local SQLite + Python analytics and leak-free machine learning pipeli
 - `src/build_Features.py` → leak-free Day-7 features (3,200 train at 29.16% paid; 800 test at 29.75% paid)
 - `src/train_Model.py` → `LogisticRegression` vs. `XGBClassifier` (`data/test_predictions.csv`)
 - `src/evaluate_Segments.py` → segment error breakdown and `reports/figures/` charts
+- `notebooks/01_funnel_and_cohorts.ipynb` → SQL funnel & 18-week cohort retention narrative (saves `funnel_by_channel.png` and `cohort_retention_heatmap.png`)
+- `notebooks/02_modeling_and_segments.ipynb` → imports `src.build_Features` and `src.train_Model`, compares models & key signals (saves `model_comparison.png` and `logreg_key_signals.png`)
+- `notebooks/03_error_and_lift_review.ipynb` → calibration, PR/ROC curves, decile outreach lift & segment residuals (saves `pr_roc_curves.png`, `calibration_curve.png`, `outreach_lift_curve.png`, and `segment_residual_heatmap.png`)
 
 ## Funnel Drop-Offs by Channel
 | Channel | Signups | Onboarded (%) | Activated (%) | Viewed Billing (%) | Paid (%) |
