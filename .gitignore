@@ -6,3 +6,8 @@ data/*.db
 data/*_features.csv
 data/test_predictions.csv
 .env
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+notebooks/*_executed.ipynb
+notebooks/*.nbconvert.ipynb
